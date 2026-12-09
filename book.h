@@ -1,0 +1,95 @@
+#pragma once
+#include "myException.h"
+namespace jingahyun2693303
+{
+class book
+{
+protected:
+    std::string title;
+    int id;    
+    int price; 
+    void testID()//id: 1~1000
+    {
+        if(id < 1 || id > 1000)
+            throw myException{"Invalid book id\n"};
+    }
+    void testPrice()//price: 0~50000 won
+    {
+        if (price < 0 || price > 50000)
+            throw myException{"Invalid book price\n"};
+    }
+public:
+    book(const std::string& t = "no title yet", int d = 1, int p = 0)
+    :title{t}, id{d}, price{p}
+    {
+        testID(); testPrice();
+    }   
+    void input(std::istream& is = std::cin)
+    {//input: 매개변수를 std::istream&로, 기본값은 std::cin으로
+     // std::cin -> is
+        std::cout << "Enter book title: ";
+        std::getline(is >> std::ws, title);//std::cin >> title;
+        std::cout << "Enter book id: ";
+        is >> id; testID();
+        std::cout << "Enter book price: ";
+        is >> price; testPrice();
+    }
+    friend std::istream& operator>>(std::istream& is, book& b)
+    {//입력연산자>>: input함수를 이용
+        b.input(is);        
+        return is;
+    }        
+    void setID(int d){id = d; testID();}
+    void setPrice(int p){price = p; testPrice();}
+    void setTitle(const std::string& t){title = t;}
+    virtual void print(std::ostream& os = std::cout) const
+    {// print: 매개변수를 std::ostream&로, 기본값은 std::cout으로, 
+     // 공백채움문자설정(fill)과 출력폭(width)설정으로 변경하기
+        os << title << "(" ;
+        os.width(4); os.fill('0');
+        os << id << "): " << price << " won\n";
+    }
+    friend std::ostream& operator<<(std::ostream& os, const book& b)
+    {// 출력연산자<<: print함수를 이용
+        b.print(os);
+        return os;
+    }
+    const std::string& getTitle() const {return title;}
+    int getID() const {return id;}
+    virtual int getPrice() const {return price;}
+    
+
+    // 1-4. 전위증가연산자, 후위증가연산자를 this를 이용해서 구현하세요. 리턴형식도 참조가 필요하면 참조로 리턴하게 변경하세요.
+    book operator++()
+        {
+            ++price;
+            return *this;
+        }
+    book operator++(int)
+        {
+            book temp{*this};
+            price++;
+            return temp;
+        }
+
+
+    // 1-5. 복합할당연산자 +=를 구현하세요. 매개변수는 int, price에 매개변수를 더해줍니다. this를 이용하세요.
+    book& operator+=(int p)
+    {
+        price += p;
+        return *this;
+    }
+
+
+    friend bool operator==(const book& b1, const book& b2)
+    {
+        return b1.id == b2.id && b1.price == b2.price;
+    }
+    friend int operator+(const book& b1, const book& b2)
+    {
+        return b1.price + b2.price;
+    }
+    //가상소멸자
+    virtual ~book(){} 
+};
+}
