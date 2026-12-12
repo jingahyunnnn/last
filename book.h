@@ -4,7 +4,6 @@
 // -using 지시자 예: { using namespace std; cout << "Enter your id: "; }
 // -네임스페이스 지정자 예: std::cout << "Enter your id: ";
 
-// 2. 예외클래스.h: 예외클래스를 인라인으로 정의합니다.
 #pragma once
 #include "myException.h"
 namespace jingahyun2693303
@@ -18,7 +17,6 @@ protected:
     void testID()//id: 1~1000
     {
         if(id < 1 || id > 1000)
-// 예외클래스는 std::exception을 공개적으로 상속합니다. 
             throw myException{"Invalid book id\n"};
     }
     void testPrice()//price: 0~50000 won
@@ -26,9 +24,8 @@ protected:
         if (price < 0 || price > 50000)
             throw myException{"Invalid book price\n"};
     }
-// public
+
 public:
-// private 멤버변수 std::string형
     book(const std::string& t = "no title yet", int d = 1, int p = 0)
     :title{t}, id{d}, price{p}
     {
@@ -51,7 +48,6 @@ public:
     }        
     void setID(int d){id = d; testID();}
     void setPrice(int p){price = p; testPrice();}
-// -생성자: std::string형 멤버변수를 초기화 (초기값도 넣어주기)
     void setTitle(const std::string& t){title = t;}
     virtual void print(std::ostream& os = std::cout) const
     {// print: 매개변수를 std::ostream&로, 기본값은 std::cout으로, 
@@ -65,7 +61,6 @@ public:
         b.print(os);
         return os;
     }
-// -const get 접근함수: std::string형 멤버변수를 리턴
     const std::string& getTitle() const {return title;}
     int getID() const {return id;}
     virtual int getPrice() const {return price;}
