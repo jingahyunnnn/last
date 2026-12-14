@@ -61,3 +61,36 @@ int main()
     for (const auto& vi : v2) vi->print();
 
     return 0;
+
+
+eBook e1;
+// 클래스3 객체1 생성, set함수로 원하는 값 넣기, print함수로 출력
+    e1.setTitle("title1");
+    e1.setID(1);
+    e1.setPrice(10000);
+    e1.setRate(70);
+    e1.print();
+// 원하는 값을 넣어 클래스3 객체2 생성, 출력연산자로 출력
+    eBook e2{"title2", 2, 20000, 80};
+    std::cout << e2;
+// stringstream 객체를 선언합니다. 
+    std::stringstream ss;
+// string 객체를 선언, 4. 클래스3io.txt의 값으로 초기화합니다. // stringstream 객체에 string 객체를 써줍니다. 
+    std::string s{"title txt\n100 10000 70\n"};
+    ss << s;
+// parsing클래스3 함수에 인자 stringstream 객체를 넣어 호출합니다.
+    parsingEBook(ss);
+// 표준스트림으로 stringstream 객체의 버퍼값을 출력합니다. 
+    std::cout << ss.str();
+    
+// fstream 객체를 선언하고 4. 클래스3io.txt 파일을 연결시킵니다. 
+    std::fstream fs{"eBookio.txt"};
+    if (!fs)
+    {
+        std::cout << "file input fail\n";
+        std::exit(1);
+    }
+// 파일을 잘 읽었는지 체크를 해 준 후 parsing클래스3 함수에 인자로 fstream 객체를 넣어 호출합니다.  
+    parsingEBook(fs);
+    return 0;
+}
