@@ -35,8 +35,6 @@ int main()
 }
 
 -slicing problem
-    //클래스3 객체를 원하는 값으로 초기화하여 선언한 후 print함수 호출
-    //클래스1 객체를 클래스3 객체로 초기화하여 선언한 후 print함수 호출
     eBook e{"Programming", 1, 30000, 80}; e.print();
     book b{e}; b.print();
     std::cout << std::endl;
