@@ -94,3 +94,55 @@ eBook e1;
     parsingEBook(fs);
     return 0;
 }
+
+/ -readWrite클래스1DataFile 함수
+// 리턴은 없고, 매개변수는 std::ifstream&형과 std::ofstream&형 2개입니다. 
+    void readWriteBookDataFile(std::ifstream& fin, std::ofstream& fout)
+    {//fin: std::cin, fout: std::cout
+// 클래스1형 std::vector를 선언합니다. 
+        std::vector<book> v;
+        std::streambuf* origBuf{std::cout.rdbuf()};
+        std::cout.rdbuf(nullptr);
+        while (!fin.eof())
+        {
+// 입력파일스트림객체에서 데이터를 파일 끝까지 읽어서 클래스1형 std::vector에 값을 넣습니다. 
+//(push_back 이용) 이때, std::cout.rdbuf()함수를 이용해 표준스트림으로 값을 읽을때 "Enter ... "등을 출력되지 않게 합니다.  
+            book b;fin >> b;
+            v.push_back(b);
+        }
+// 출력파일스트림객체에 클래스형 std::vector를 출력합니다. 
+        std::cout.rdbuf(origBuf);
+
+        for (const auto& vi : v)
+        {
+            fout << vi;
+        }
+    }
+}
+
+
+int main()
+{
+    using namespace jingahyun2693303;
+// 입력파일스트림객체를 선언하고 3의 텍스트파일을 열고 파일이 잘 열렸는지 확인합니다. 
+    std::ifstream fin{"bookData.txt"};
+    if (fin.fail())
+    {
+        std::cout << "Input file opening failed.\n";
+        std::exit(1);
+    }
+// 출력파일스트림객체를 선언하고 파일명을 표준스트림으로 입력받고, 파일이 잘 열리는지 확인합니다.     
+    std::ofstream fout{"out.txt"};
+    if (fout.fail())
+    {
+        std::cout << "Output file opening failed.\n";
+        std::exit(1);
+
+    }
+// readWrite클래스1DataFile 함수에 인자로 입력파일스트림객체와 출력파일스트림객체를 넣고 호출합니다.
+    readWriteBookDataFile(fin, fout);
+// 입출력파일스트림객체와 파일의 연결을 끊어줍니다 (파일을 닫아줍니다). 
+    fin.close();
+    fout.close();
+
+    return 0;
