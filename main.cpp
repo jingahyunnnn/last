@@ -19,6 +19,21 @@ int main()
     return 0;
 }
 
+// 예외클래스는 std::exception을 공개적으로 상속합니다.
+    class myException : public std::exception
+    {
+// private 멤버변수 std::string형
+        std::string message;
+// public
+    public:
+// -생성자: std::string형 멤버변수를 초기화 (초기값도 넣어주기)
+        myException(const std::string& m = "exception message")
+        : message{m}{}
+// -const get 접근함수: std::string형 멤버변수를 리턴
+        const std::string& getMessage() const {return message;}
+    };
+}
+
 -slicing problem
     //클래스3 객체를 원하는 값으로 초기화하여 선언한 후 print함수 호출
     //클래스1 객체를 클래스3 객체로 초기화하여 선언한 후 print함수 호출
