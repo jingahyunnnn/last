@@ -146,3 +146,27 @@ int main()
     fout.close();
 
     return 0;
+
+ 클래스1DynamicArray형 객체1,2,3 선언
+    bookDynamicArray a1{3},a2,a3;
+// 클래스1DynamicArray형 객체1을 원하는 값으로 초기화 ([]연산자 이용), 클래스1DynamicArray형 객체1에서 printAll함수를 호출
+    a1[0] = book{"title1", 1, 10000};
+    a1[1] = book{"title2", 2, 20000};
+    a1[2] = book{"title3", 3, 30000};
+    std::cout << "a1:\n"; a1.printAll();
+// 클래스1DynamicArray형 객체2에 클래스1DynamicArray형 객체1을 복사 할당, 클래스1DynamicArray형 객체2에서 printAll함수를 호출
+    a2 = a1;
+    std::cout << "a2:\n"; a2.printAll();
+// 클래스1DynamicArray형 객체3에 클래스1DynamicArray형 객체2를 이동 할당, 클래스1DynamicArray형 객체2에서 printAll함수를 호출
+    a3 = std::move(a2);
+    std::cout << "a2:\n"; a2.printAll();
+// 클래스1DynamicArray형 std::vector 선언, printVector클래스1DynamicArray 함수 호출
+    std::vector<bookDynamicArray> v; printVectorbookDynamicArray(v);
+// 클래스1DynamicArray형 std::vector에 push_back()으로 클래스1DynamicArray형 객체1 복사 후, printVector클래스1DynamicArray 함수 호출
+    v.push_back(a1);printVectorbookDynamicArray(v);
+// 클래스1DynamicArray형 std::vector에 push_back()으로 클래스1DynamicArray형 객체1 이동 후, printVector클래스1DynamicArray 함수 호출
+    v.push_back(std::move(a1));printVectorbookDynamicArray(v);
+// 클래스1DynamicArray형 객체1에서 printAll함수를 호출
+    a1.printAll();
+
+    return 0;
